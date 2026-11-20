@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign out · Service Desk</title>
+  <link rel="stylesheet" href="/signin.css">
+</head>
+<body>
+  <main class="sign-in">
+    <p class="brand">Service Desk</p>
+    <h1>Sign out</h1>
+    <form method="post" action="/logout">
+      <input type="hidden" name="{{csrf_name}}" value="{{csrf_value}}">
+      <button type="submit">Sign out</button>
+      <a href="/">Back to tickets</a>
+    </form>
+  </main>
+</body>
+</html>

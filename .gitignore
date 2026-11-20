@@ -1,0 +1,26 @@
+# Local settings, build outputs and generated evidence
+.DS_Store
+.env
+.env.*
+!.env.example
+**/target/
+**/node_modules/
+**/dist/
+**/demo-runtime/
+**/artifacts/
+**/evidence/
+**/test-results/
+**/playwright-report/
+*.log
+*.jar
+*.class
+*.zip
+*.p12
+*.pfx
+*.jks
+*.key
+*.pem
+*.pcap
+*.pcapng
+
+/local-demo-bundle/

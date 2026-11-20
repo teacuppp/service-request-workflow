@@ -1,0 +1,9 @@
+{
+  "source_baseline_commit": "6074c41de99b62d731e1b08e498edff24d4c9b69",
+  "source_snapshot": "Phase 2.3 sealed public candidate, with release metadata additions",
+  "business_source_revision": "Phase 2.1 guarded configuration and Phase 2.3 documentation",
+  "release_commit": null,
+  "release_commit_status": "Pending owner-supplied public commit identity and final publication approval",
+  "distribution": "source-only",
+  "publication_status": "HOLD FOR HUMAN REVIEW"
+}
