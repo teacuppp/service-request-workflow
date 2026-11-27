@@ -1,8 +1,38 @@
 # Service Request Workflow
 
-A full-stack IT service request management system built with Spring Boot, Spring Security, React and TypeScript. It turns workplace requests into an owner-scoped ticket queue with an explicit lifecycle and an audit history.
+**A service desk for internal IT requests.** Requesters raise and track their own tickets. Administrators triage the shared queue, move tickets through **New → In Progress → Resolved**, and review who changed each status and when.
+
+**Java 21 · Spring Boot 3.5.16 · Spring Security · Spring Data JPA / Hibernate · MySQL profiles · React · TypeScript**
+
+- **Access control:** Spring Security manages the session and CSRF protection. The service derives ticket ownership from the signed-in user and scopes list, detail, and history reads on the server.
+- **Ticket lifecycle:** The administrator-only status endpoint validates each transition. The JPA path groups the status update and history insert in one transaction.
+- **Local walkthrough:** Spring Boot serves the React UI and API on one origin. LocalDemo uses synthetic in-memory data and runs on loopback without a database.
+
+[Run LocalDemo](#build-and-start-localdemo) · [Three-minute demo script](docs/portfolio/THREE_MINUTE_DEMO.md) · [API](docs/API.md) · [Test evidence](docs/TESTING.md) · [Security status](SECURITY.md)
 
 **Portfolio source release · v0.1.0-portfolio.** This is an educational engineering demonstration, not a production deployment or a security-certified product. The frozen Spring Boot **3.5.16** baseline is retained. Dependency security findings remain under review; see [SECURITY.md](SECURITY.md).
+
+## LocalDemo in use
+
+### Requester Dashboard
+
+<img src="docs/screenshots/requester-dashboard.png" width="620" alt="Requester dashboard showing two tickets owned by account 1 and the Create ticket button">
+
+*Requester account #1 sees two tickets, including #103, and can create a ticket from this page.*
+
+### Administrator Workspace
+
+<img src="docs/screenshots/administrator-workspace.png" width="620" alt="Administrator workspace showing all four synthetic tickets before ticket 103 changes status">
+
+*Administrator account #3 sees the shared queue of four tickets. Ticket #103 is still New in this capture.*
+
+### Ticket Detail & Status History
+
+<img src="docs/screenshots/ticket-detail.png" width="620" alt="Ticket 103 in progress with a New to In Progress history entry, its timestamp, and administrator account 3">
+
+*After account #3 starts work, ticket #103 shows the New → In Progress transition and its recorded time.*
+
+*Screenshot source: user-supplied Safari captures from the 20 November 2026 manual LocalDemo walkthrough. The application pixels come from the original captures. The published images are crops of the app area with browser controls and window decorations excluded. The full captures are held privately.*
 
 ## Core features
 
@@ -51,6 +81,18 @@ Database-backed profiles require external credentials, a specific schema/account
 
 ## Build and start LocalDemo
 
+### Start an existing bundle
+
+From the repository root, with JDK 21 and an extracted bundle in `./local-demo-bundle`:
+
+```sh
+sh scripts/run-demo.sh ./local-demo-bundle 18086
+```
+
+For a bundle stored elsewhere, pass the directory containing `demo-runtime` as the first argument. Open <http://127.0.0.1:18086> when the launcher reports the fixture port.
+
+### Build a bundle from source
+
 Use **JDK 21**, **Node.js 24**, **Maven 3.9.11** and **Python 3**. Run the commands from the repository root. A first build needs access to dependency registries; the lockfile fixes frontend dependencies. If dependencies are already cached, add `--offline` to `npm ci` and `-o` to Maven as described in [LocalDemo instructions](docs/LOCAL_DEMO.md).
 
 ```sh
@@ -92,7 +134,7 @@ These results predate this release preparation. **No new build, application test
 | Real MySQL / real TLS handshake for this release candidate | **NOT RUN / NOT VERIFIED** |
 | MySQL 8.4 and production persistence | **NOT VERIFIED** |
 
-Manual Safari observations are **USER_ATTESTED_MANUAL**, not automated Chrome results or fabricated HTTP status evidence. The screenshots retained for that review contain personal browser UI and are not included in this public source release. See the [test evidence summary](docs/TESTING.md), [known limitations](docs/KNOWN_LIMITATIONS.md), and [portfolio release notes](docs/PORTFOLIO_RELEASE_NOTES.md).
+Manual Safari observations are **USER_ATTESTED_MANUAL**, not automated Chrome results or fabricated HTTP status evidence. The three images above are page-only crops from the manual Safari walkthrough. The original browser-window captures remain private. See the [test evidence summary](docs/TESTING.md), [known limitations](docs/KNOWN_LIMITATIONS.md), and [portfolio release notes](docs/PORTFOLIO_RELEASE_NOTES.md).
 
 ## Security status and limitations
 
@@ -113,6 +155,6 @@ This release starts from a frozen, audited source ZIP with SHA-256:
 3dde90eded353879c50e87b5a8ba85b91448ec7302fe9654e9162424634314e6
 ```
 
-Business source, tests, POM, lockfile, launchers and all license/attribution files are unchanged. Only release documentation and a new release-file checksum manifest were added or updated. `SOURCE_SHA256SUMS.txt` and `RELEASE_BASELINE.json` describe the **original frozen input**, including its pre-release metadata; they are preserved as historical records. Use [RELEASE_SHA256SUMS.txt](RELEASE_SHA256SUMS.txt) for this prepared public snapshot (the manifest excludes itself).
+Business source, tests, POM, lockfile, launchers and all license/attribution files are unchanged. The original release preparation updated documentation and added a release-file checksum manifest. `SOURCE_SHA256SUMS.txt` and `RELEASE_BASELINE.json` describe the **original frozen input**, including its pre-release metadata; they are preserved as historical records. [RELEASE_SHA256SUMS.txt](RELEASE_SHA256SUMS.txt) covers the original release snapshot at [v0.1.0-portfolio](https://github.com/teacuppp/service-request-workflow/tree/v0.1.0-portfolio) and excludes itself. The later presentation edits and screenshots are tracked in Git.
 
 Project-specific code is licensed under [Apache-2.0](LICENSE). [Authorship and attribution](AUTHORSHIP_AND_ATTRIBUTION.md) records the owner-confirmed Codex-generated files and retained `com.lowell` namespace. [Third-party license records](THIRD_PARTY_LICENSES.md) remain intact. Maven Wrapper scripts retain their original ASF notices in [third_party](third_party/apache-maven-wrapper-3.3.4/NOTICE.txt). Dependencies retain their own licenses; this is a **source-only** release, not a bundled dependency or binary distribution.
